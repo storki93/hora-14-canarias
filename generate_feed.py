@@ -10,7 +10,7 @@ r=E.Element('rss',version='2.0')
 c=E.SubElement(r,'channel')
 def put(e,k,v): E.SubElement(e,k).text=str(v)
 page='https://cadenaser.com/podcast/radio-club-tenerife/hora-14-canarias/2338/'
-for k,v in dict(title='Hora 14 Canarias',link=page,description='Informativo de Canarias de Cadena SER.',language='es-es').items(): put(c,k,v)
+for k,v in dict(title='Hora 14 Canarias',link=page,description='Toda la actualidad de Canarias en el informativo de mediodía de Cadena SER. Las principales noticias de las islas, política, economía, sociedad y acontecimientos de interés regional, con la información de Radio Club Tenerife y la red de emisoras de la SER en Canarias.',language='es-es').items(): put(c,k,v)
 E.SubElement(c,f'{{{ns}}}image',href='https://sdmedia.playser.cadenaser.com/playser/image/20249/05/1725531917666_771.png')
 p=Path('docs/feed.xml')
 items={i.findtext('guid'):i for i in E.parse(p).findall('channel/item')} if p.exists() else {}
