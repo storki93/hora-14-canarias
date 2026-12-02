@@ -1,7 +1,8 @@
 name: Check Hora 14 Canarias feed
 on:
   schedule:
-    - cron: '48 20 * * *'
+    - cron: '15 15 * * *'
+    - cron: '15 14 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -12,7 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Check Canary Islands local time
+        id: local
+        run: |
+          echo "hour=$(TZ=Atlantic/Canary date +%H)" >> "$GITHUB_OUTPUT"
       - name: Compare live feeds with publishers
+        if: github.event_name != 'schedule' || steps.local.outputs.hour == '15'
         run: |
           python3 - <<'PY'
           import json, re, time
